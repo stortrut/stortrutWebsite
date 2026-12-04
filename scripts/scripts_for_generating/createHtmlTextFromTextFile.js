@@ -19,8 +19,13 @@ async function readFile(filePath) {
     // Read text file
     // ==========================================================
 
-    const response = await fetch(filePath);
-    const text = await response.text();
+const response = await fetch(filePath);
+
+if (!response.ok) {
+    throw new Error(`Failed to load ${filePath}: ${response.status}`);
+}
+
+const text = await response.text();
 
     const lines = text.split(/\r?\n/);
 
@@ -84,12 +89,6 @@ async function readFile(filePath) {
             continue;
         }
 
-
-
-
-
-
-
         //Check for list start
         if (line.trim() === "[list]") {
 
@@ -126,11 +125,6 @@ async function readFile(filePath) {
 
             continue;
         }
-
-
-
-
-
 
 
 
@@ -176,15 +170,6 @@ async function readFile(filePath) {
 
             continue;
         }
-
-
-
-
-
-
-
-
-
 
         // ------------------------------------------------------
         // H1
@@ -256,6 +241,8 @@ async function readFile(filePath) {
         
 
     }
+
+    document.dispatchEvent(new Event('articleReady'));
 }
 
 
@@ -531,3 +518,4 @@ function createAndAddTableElement(items) {
 
     textHolder.appendChild(table);
 }
+
