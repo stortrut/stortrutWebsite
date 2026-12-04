@@ -16,13 +16,13 @@
 // Main link replacement
 // ==========================================================
 
-function replaceWordsWithLinks(rootNode = document.body) {
+async function replaceWordsWithLinks(rootNode = document.body) {
 
     // ==========================================================
     // Load pages database
     // ==========================================================
 
-    fetch('/articles/pages.json')
+    return fetch('/articles/pages.json')
         .then(res => res.json())
         .then(pages => {
 
@@ -602,7 +602,7 @@ function replaceWordsWithLinks(rootNode = document.body) {
             // Tooltip handlers
             // ==========================================================
 
-            document
+            rootNode
                 .querySelectorAll('a')
                 .forEach(link => {
 
@@ -697,7 +697,7 @@ function replaceWordsWithLinks(rootNode = document.body) {
 // Template processing
 // ==========================================================
 
-function processEventDataTemplate() {
+async function processEventDataTemplate() {
 
     const template =
         document.getElementById('eventData');
@@ -711,7 +711,7 @@ function processEventDataTemplate() {
         template.content.cloneNode(true);
 
 
-    replaceWordsWithLinks(fragment);
+    await replaceWordsWithLinks(fragment);
 
 
     const timeline =
