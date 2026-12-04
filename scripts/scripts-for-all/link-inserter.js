@@ -1,15 +1,17 @@
+
+//
 // Supported formats:
 //
 // @Jon
-//
 // @Jon Smith
-//
 // Jon@(Target)
-//
 // (Display Name)@(Target)
+// Jon@Target
 //
-// Jon\@Target
-//
+
+
+// Cache previews so each destination is only fetched once.
+const linkPreviewCache = new Map();
 
 
 // ==========================================================
@@ -18,678 +20,576 @@
 
 async function replaceWordsWithLinks(rootNode = document.body) {
 
-    // ==========================================================
-    // Load pages database
-    // ==========================================================
+    try {
 
-    return fetch('/articles/pages.json')
-        .then(res => res.json())
-        .then(pages => {
+        const response = await fetch('/articles/pages.json');
 
-            // ==========================================================
-            // Build lookup maps
-            // ==========================================================
+        if (!response.ok) {
+            throw new Error(`Failed to load pages.json: ${response.status}`);
+        }
 
-            const nameMap = {};
-            const shorthandMap = {};
+        const pages = await response.json();
 
-            for (const page of pages) {
+        // ======================================================
+        // Build lookup maps
+        // ======================================================
 
-                // ------------------------------------------------------
-                // Full page name
-                // ------------------------------------------------------
+        const nameMap = {};
+        const shorthandMap = {};
 
-                if (page.name) {
+        for (const page of pages) {
 
-                    const name =
-                        page.name
-                            .trim()
-                            .toLowerCase();
+            if (page.name) {
+                nameMap[page.name.trim().toLowerCase()] = page.url;
+            }
 
-                    nameMap[name] = page.url;
-                }
-
-                // ------------------------------------------------------
-                // Shorthands
-                // ------------------------------------------------------
-
-                if (Array.isArray(page.shorthands)) {
-
-                    for (const sh of page.shorthands) {
-
-                        if (sh) {
-
-                            const shorthand =
-                                sh
-                                    .trim()
-                                    .toLowerCase();
-
-                            shorthandMap[shorthand] =
-                                page.url;
-                        }
+            if (Array.isArray(page.shorthands)) {
+                for (const sh of page.shorthands) {
+                    if (sh) {
+                        shorthandMap[sh.trim().toLowerCase()] = page.url;
                     }
                 }
             }
+        }
 
 
-            // ==========================================================
-            // Normalize target
-            // ==========================================================
+        // ======================================================
+        // Normalize target
+        // ======================================================
 
-            function normalizeTarget(target) {
+        function normalizeTarget(target) {
+            return target
+                .trim()
+                .toLowerCase()
+                .replace(/[.,!?;:]+$/, '');
+        }
 
-                return target
-                    .trim()
-                    .toLowerCase()
-                    .replace(/[.,!?;:]+$/, '');
+
+        // ======================================================
+        // Find URL
+        // ======================================================
+
+        function findPageUrl(target) {
+
+            if (!target) return null;
+
+            target = normalizeTarget(target);
+
+            let url = nameMap[target];
+
+            if (url) return url;
+
+            if (target.endsWith('s')) {
+                url = nameMap[target.slice(0, -1)];
+
+                if (url) return url;
             }
 
+            return shorthandMap[target] || null;
+        }
 
-            // ==========================================================
-            // Find URL using full name
-            // ==========================================================
 
-            function findFullNameUrl(target) {
+        // ======================================================
+        // Escape HTML
+        // ======================================================
 
-                if (!target) {
-                    return null;
+        function escapeHtml(value) {
+            return value
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+
+        // ======================================================
+        // Escape regex characters
+        // ======================================================
+
+        function escapeRegex(value) {
+            return value.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                '\\$&'
+            );
+        }
+
+
+        // ======================================================
+        // Regex character definitions
+        // ======================================================
+
+        const nameChars = String.raw`\p{L}\p{N}_'’\-`;
+        const nameToken = `[${nameChars}]+`;
+
+
+        // ======================================================
+        // Get full names, longest first
+        // ======================================================
+
+        const fullNames = Object.keys(nameMap)
+            .filter(name => name.includes(' '))
+            .sort((a, b) => b.length - a.length);
+
+        const fullNamePattern = fullNames
+            .map(escapeRegex)
+            .join('|');
+
+
+        // ======================================================
+        // Process text nodes
+        // ======================================================
+
+        const walker = document.createTreeWalker(
+            rootNode,
+            NodeFilter.SHOW_TEXT
+        );
+
+        const nodes = [];
+
+        while (walker.nextNode()) {
+            nodes.push(walker.currentNode);
+        }
+
+
+        nodes.forEach(node => {
+
+            const text = node.textContent;
+
+            if (!text.includes('@')) return;
+
+            let result = text;
+
+
+            // (Display Name)@(Target)
+
+            result = result.replace(
+                /\(([^()\n]+)\)@\(([^()\n]+)\)/gu,
+                (match, display, target) => {
+
+                    const url = findPageUrl(target);
+
+                    if (!url) return match;
+
+                    return `<a href="${escapeHtml(url)}">${escapeHtml(display)}</a>`;
                 }
+            );
 
-                target =
-                    normalizeTarget(target);
 
-                let url =
-                    nameMap[target];
+            // Name@(Target)
 
-                if (url) {
-                    return url;
+            result = result.replace(
+                new RegExp(
+                    `(${nameToken})@\\(([^()\\n]+)\\)`,
+                    'gu'
+                ),
+                (match, display, target) => {
+
+                    const url = findPageUrl(target);
+
+                    if (!url) return match;
+
+                    return `<a href="${escapeHtml(url)}">${escapeHtml(display)}</a>`;
                 }
+            );
 
-                // ------------------------------------------------------
-                // Swedish plural -s
-                // ------------------------------------------------------
 
-                if (target.endsWith('s')) {
+            // Name@Target
 
-                    const singular =
-                        target.slice(0, -1);
+            result = result.replace(
+                new RegExp(
+                    `(${nameToken})@(${nameToken})`,
+                    'gu'
+                ),
+                (match, display, target) => {
 
-                    url =
-                        nameMap[singular];
+                    const url = findPageUrl(target);
 
-                    if (url) {
-                        return url;
-                    }
+                    if (!url) return match;
+
+                    return `<a href="${escapeHtml(url)}">${escapeHtml(display)}</a>`;
                 }
-
-                return null;
-            }
+            );
 
 
-            // ==========================================================
-            // Find URL using full name OR shorthand
-            // ==========================================================
+            // @Full Name OR @Shorthand
 
-            function findPageUrl(target) {
-
-                if (!target) {
-                    return null;
-                }
-
-                target =
-                    normalizeTarget(target);
-
-                // ------------------------------------------------------
-                // Full name first
-                // ------------------------------------------------------
-
-                let url =
-                    nameMap[target];
-
-                if (url) {
-                    return url;
-                }
-
-                // ------------------------------------------------------
-                // Swedish plural -s
-                // ------------------------------------------------------
-
-                if (target.endsWith('s')) {
-
-                    const singular =
-                        target.slice(0, -1);
-
-                    url =
-                        nameMap[singular];
-
-                    if (url) {
-                        return url;
-                    }
-                }
-
-                // ------------------------------------------------------
-                // Shorthand
-                // ------------------------------------------------------
-
-                url =
-                    shorthandMap[target];
-
-                if (url) {
-                    return url;
-                }
-
-                return null;
-            }
-
-
-            // ==========================================================
-            // Escape HTML
-            // ==========================================================
-
-            function escapeHtml(value) {
-
-                return value
-                    .replace(/&/g, '&amp;')
-                    .replace(/</g, '&lt;')
-                    .replace(/>/g, '&gt;')
-                    .replace(/"/g, '&quot;')
-                    .replace(/'/g, '&#039;');
-            }
-
-
-            // ==========================================================
-            // Escape regex characters
-            // ==========================================================
-
-            function escapeRegex(value) {
-
-                return value.replace(
-                    /[.*+?^${}()|[\]\\]/g,
-                    '\\$&'
-                );
-            }
-
-
-            // ==========================================================
-            // Regex character definitions
-            // ==========================================================
-            //
-            // Supports:
-            //
-            //   Letters       \p{L}
-            //   Numbers       \p{N}
-            //   Underscore    _
-            //   Apostrophe    '
-            //   Curly         ’
-            //   Hyphen        -
-            //
-            // Unicode property escapes mean Swedish characters
-            // such as Å, Ä and Ö are supported automatically.
-            //
-
-            const nameChars =
-                String.raw`\p{L}\p{N}_'’\-`;
-
-            const nameToken =
-                `[${nameChars}]+`;
-
-
-            // ==========================================================
-            // Get full names, longest first
-            // ==========================================================
-
-            const fullNames =
-                Object.keys(nameMap)
-                    .filter(name => name.includes(' '))
-                    .sort((a, b) => b.length - a.length);
-
-
-            let fullNamePattern = '';
-
-            if (fullNames.length > 0) {
-
-                fullNamePattern =
-                    fullNames
-                        .map(escapeRegex)
-                        .join('|');
-            }
-
-
-            // ==========================================================
-            // Process text nodes
-            // ==========================================================
-
-            const walker =
-                document.createTreeWalker(
-                    rootNode,
-                    NodeFilter.SHOW_TEXT
+            const mentionRegex = fullNamePattern
+                ? new RegExp(
+                    `@(${fullNamePattern}|${nameToken})(?=\\s|[.,!?;:]|$)`,
+                    'giu'
+                )
+                : new RegExp(
+                    `@(${nameToken})(?=\\s|[.,!?;:]|$)`,
+                    'gu'
                 );
 
-            const nodes = [];
+            result = result.replace(
+                mentionRegex,
+                (match, target) => {
 
-            while (walker.nextNode()) {
-                nodes.push(walker.currentNode);
+                    const url = findPageUrl(target);
+
+                    if (!url) return match;
+
+                    return `<a href="${escapeHtml(url)}">${escapeHtml(target)}</a>`;
+                }
+            );
+
+
+            // Replace text node
+
+            if (result !== text) {
+
+                const span = document.createElement('span');
+
+                span.innerHTML = result;
+
+                node.parentNode.replaceChild(span, node);
             }
 
-
-            nodes.forEach(node => {
-
-                const text =
-                    node.textContent;
-
-                if (!text.includes('@')) {
-                    return;
-                }
-
-                let result = text;
+        });
 
 
-                // ======================================================
-                // (Display Name)@(Target)
-                // ======================================================
-                //
-                // Examples:
-                //
-                // (Jon Smith)@(Jon O'Connor)
-                // (Åke)@(O’Connor)
-                // (Jean-Luc)@(Jean-Luc)
-                //
+        // ======================================================
+        // Extract first two sentences from text
+        // ======================================================
 
-                result = result.replace(
-                    /\(([^()\n]+)\)@\(([^()\n]+)\)/gu,
-                    (match, display, target) => {
+     function extractSentences(text) {
 
-                        const url =
-                            findPageUrl(target);
+    // Remove [h1] and the title on the following line.
+    text = text.replace(
+        /^\s*\[h1\]\s*\r?\n[^\r\n]*(?:\r?\n|$)/i,
+        ''
+    );
 
-                        if (!url) {
-                            return match;
-                        }
+    // Find the next section marker BEFORE removing formatting.
+    const nextSection = text.search(
+        /^[ \t]*\[(?:h[1-6]|quote|blockquote|list|table)\][^\r\n]*(?:\r?\n|$)/im
+    );
 
-                        return (
-                            `<a href="${escapeHtml(url)}">` +
-                            `${escapeHtml(display)}` +
-                            `</a>`
-                        );
-                    }
-                );
+    // Keep only the text before that section.
+    if (nextSection !== -1) {
+        text = text.slice(0, nextSection);
+    }
 
+    // Clean up the remaining text.
+    text = text
 
-                // ======================================================
-                // Name@(Target)
-                // ======================================================
-                //
-                // Examples:
-                //
-                // Jon@(O'Connor)
-                // Åke@(Jean-Luc)
-                // O’Connor@(O’Connor)
-                //
+        // (Display Name)@(Target) becomes Display Name.
+        .replace(
+            /\(([^()]*)\)@\(([^()]*)\)/g,
+            '$1'
+        )
 
-                result = result.replace(
-                    new RegExp(
-                        `(${nameToken})@\\(([^()\\n]+)\\)`,
-                        'gu'
-                    ),
-                    (match, display, target) => {
+        // word@(word2) becomes word.
+        .replace(
+            /([\p{L}\p{N}_'’\-]+)@\(([^()]+)\)/gu,
+            '$1'
+        )
 
-                        const url =
-                            findPageUrl(target);
+        // Remove HTML tags.
+        .replace(/<[^>]*>/g, ' ')
 
-                        if (!url) {
-                            return match;
-                        }
+        // Remove remaining formatting markers.
+        .replace(/\[\/?[a-zA-Z][^\]]*\]/g, ' ')
 
-                        return (
-                            `<a href="${escapeHtml(url)}">` +
-                            `${escapeHtml(display)}` +
-                            `</a>`
-                        );
-                    }
-                );
+        // Remove remaining @mention markers.
+        .replace(/@(?=[\p{L}\p{N}_])/gu, '')
 
+        // Remove Markdown formatting.
+        .replace(/^[ \t]*#{1,6}\s*/gm, '')
+        .replace(/^[ \t]*>\s*/gm, '')
+        .replace(/^[ \t]*[-*+]\s+/gm, '')
 
-                // ======================================================
-                // Name@Target
-                // ======================================================
-                //
-                // Examples:
-                //
-                // Jon@O'Connor
-                // Åke@Jean-Luc
-                // O’Connor@O’Connor
-                //
+        // Remove table formatting.
+        .replace(/^\s*\|?[-:| ]+\|?\s*$/gm, '')
+        .replace(/\|/g, ' ')
 
-                result = result.replace(
-                    new RegExp(
-                        `(${nameToken})@(${nameToken})`,
-                        'gu'
-                    ),
-                    (match, display, target) => {
+        // Normalize whitespace.
+        .replace(/\s+/g, ' ')
+        .trim();
 
-                        const url =
-                            findPageUrl(target);
+    if (!text) {
+        return 'No preview available';
+    }
 
-                        if (!url) {
-                            return match;
-                        }
+    // Extract a maximum of two sentences.
+    if (typeof Intl.Segmenter !== 'undefined') {
 
-                        return (
-                            `<a href="${escapeHtml(url)}">` +
-                            `${escapeHtml(display)}` +
-                            `</a>`
-                        );
-                    }
-                );
+        const segmenter = new Intl.Segmenter(undefined, {
+            granularity: 'sentence'
+        });
+
+        const sentences = Array.from(segmenter.segment(text))
+            .map(item => item.segment.trim())
+            .filter(Boolean);
+
+        return sentences.slice(0, 2).join(' ');
+    }
+
+    // Fallback for browsers without Intl.Segmenter.
+    const sentences = text.match(
+        /[^.!?]+[.!?]+["'’”)]*|[^.!?]+$/gu
+    ) || [];
+
+    return sentences.slice(0, 2).join(' ').trim();
+}
 
 
-                // ======================================================
-                // @Full Name OR @Shorthand
-                //
-                // IMPORTANT:
-                //
-                // These are handled in ONE pass.
-                //
-                // That means after @Odo Orgulas becomes a link,
-                // another regex cannot subsequently see the @Odo
-                // inside the generated HTML.
-                //
-                // Full names are checked before individual tokens.
-                // This allows:
-                //
-                // @Patrick O'Connor
-                //
-                // to be matched as one mention rather than:
-                //
-                // @Patrick
-                //
-                // ======================================================
 
-                let mentionRegex;
+        // ======================================================
+        // Fetch the actual article text
+        // ======================================================
 
-                if (fullNamePattern) {
+        async function getArticlePreview(url) {
 
-                    mentionRegex =
-                        new RegExp(
-                            `@(${fullNamePattern}|${nameToken})(?=\\s|[.,!?;:]|$)`,
-                            'giu'
-                        );
+            const absoluteUrl = new URL(url, window.location.href).href;
 
-                } else {
+            if (linkPreviewCache.has(absoluteUrl)) {
+                return linkPreviewCache.get(absoluteUrl);
+            }
 
-                    mentionRegex =
-                        new RegExp(
-                            `@(${nameToken})(?=\\s|[.,!?;:]|$)`,
-                            'gu'
-                        );
-                }
+            const previewPromise = (async () => {
 
+                // Fetch destination HTML.
 
-                result =
-                    result.replace(
-                        mentionRegex,
-                        (match, target) => {
+                const pageResponse = await fetch(absoluteUrl);
 
-                            const url =
-                                findPageUrl(target);
-
-                            if (!url) {
-                                return match;
-                            }
-
-                            return (
-                                `<a href="${escapeHtml(url)}">` +
-                                `${escapeHtml(target)}` +
-                                `</a>`
-                            );
-                        }
-                    );
-
-
-                // ======================================================
-                // Replace text node
-                // ======================================================
-
-                if (result !== text) {
-
-                    const span =
-                        document.createElement('span');
-
-                    span.innerHTML =
-                        result;
-
-                    node.parentNode.replaceChild(
-                        span,
-                        node
+                if (!pageResponse.ok) {
+                    throw new Error(
+                        `Failed to load destination page: ${pageResponse.status}`
                     );
                 }
 
-            });
+                const html = await pageResponse.text();
+
+                const parser = new DOMParser();
+
+                const doc = parser.parseFromString(
+                    html,
+                    'text/html'
+                );
 
 
-            // ==========================================================
-            // Tooltip system
-            // ==========================================================
+                // Find the readFile("...") call.
 
-            function showTooltip(link, preview) {
+                const scripts = Array.from(
+                    doc.querySelectorAll('script:not([src])')
+                );
 
-                let tooltip =
-                    document.getElementById(
-                        'link-preview-tooltip'
+                let textFilePath = null;
+
+                for (const script of scripts) {
+
+                    const match = script.textContent.match(
+                        /readFile\s*\(\s*(['"])(.*?)\1\s*\)/
                     );
 
+                    if (match) {
+                        textFilePath = match[2];
+                        break;
+                    }
+                }
 
-                if (!tooltip) {
 
-                    tooltip =
-                        document.createElement('div');
+                if (textFilePath) {
 
-                    tooltip.id =
-                        'link-preview-tooltip';
+                    const textFileUrl = new URL(
+                        textFilePath,
+                        absoluteUrl
+                    ).href;
 
-                    tooltip.style.position =
-                        'absolute';
+                    const textResponse = await fetch(textFileUrl);
 
-                    tooltip.style.padding =
-                        '8px 12px';
+                    if (!textResponse.ok) {
+                        throw new Error(
+                            `Failed to load article text: ${textResponse.status}`
+                        );
+                    }
 
-                    tooltip.style.background =
-                        'rgba(0,0,0,0.94)';
+                    const articleText = await textResponse.text();
 
-                    tooltip.style.color =
-                        '#fff';
+                    return extractSentences(articleText);
+                }
 
-                    tooltip.style.borderRadius =
-                        '4px';
 
-                    tooltip.style.pointerEvents =
-                        'none';
+                // Fallback: use article text if it exists in HTML.
 
-                    tooltip.style.transition =
-                        'opacity 0.2s ease';
+                const article = doc.querySelector(
+                    '.article-content .container, .article-content'
+                );
 
-                    tooltip.style.opacity =
-                        '0';
-
-                    tooltip.style.maxWidth =
-                        '300px';
-
-                    tooltip.style.whiteSpace =
-                        'normal';
-
-                    tooltip.style.zIndex =
-                        '9999';
-
-                    document.body.appendChild(
-                        tooltip
+                if (article) {
+                    return extractSentences(
+                        article.textContent
                     );
                 }
 
 
-                tooltip.textContent =
-                    preview;
+                // Final fallback: meta description.
 
+                const metaDescription = doc.querySelector(
+                    'meta[name="description"]'
+                );
 
-                const rect =
-                    link.getBoundingClientRect();
-
-
-                let left =
-                    rect.left +
-                    window.scrollX;
-
-
-                let top =
-                    rect.bottom +
-                    window.scrollY +
-                    8;
-
-
-                const padding = 10;
-                const tooltipWidth = 300;
-
-
-                const viewportWidth =
-                    document.documentElement.clientWidth;
-
-
-                if (
-                    left +
-                    tooltipWidth +
-                    padding >
-                    viewportWidth
-                ) {
-
-                    left =
-                        viewportWidth -
-                        tooltipWidth -
-                        padding;
-                }
-
-
-                if (left < padding) {
-                    left = padding;
-                }
-
-
-                tooltip.style.left =
-                    `${left}px`;
-
-                tooltip.style.top =
-                    `${top}px`;
-
-                tooltip.style.opacity =
-                    '1';
-            }
-
-
-            function hideTooltip() {
-
-                const tooltip =
-                    document.getElementById(
-                        'link-preview-tooltip'
+                if (metaDescription) {
+                    return extractSentences(
+                        metaDescription.getAttribute('content') || ''
                     );
-
-                if (tooltip) {
-
-                    tooltip.style.opacity =
-                        '0';
                 }
+
+                return 'No preview available';
+
+            })();
+
+            linkPreviewCache.set(absoluteUrl, previewPromise);
+
+            try {
+                return await previewPromise;
+            } catch (error) {
+                linkPreviewCache.delete(absoluteUrl);
+                throw error;
+            }
+        }
+
+
+        // ======================================================
+        // Tooltip system
+        // ======================================================
+
+        function showTooltip(link, preview) {
+
+            let tooltip = document.getElementById(
+                'link-preview-tooltip'
+            );
+
+            if (!tooltip) {
+
+                tooltip = document.createElement('div');
+
+                tooltip.id = 'link-preview-tooltip';
+
+                Object.assign(tooltip.style, {
+                    position: 'absolute',
+                    padding: '8px 12px',
+                    background: 'rgba(0,0,0,0.94)',
+                    color: '#fff',
+                    borderRadius: '4px',
+                    pointerEvents: 'none',
+                    transition: 'opacity 0.2s ease',
+                    opacity: '0',
+                    maxWidth: '300px',
+                    whiteSpace: 'normal',
+                    zIndex: '9999'
+                });
+
+                document.body.appendChild(tooltip);
             }
 
+            tooltip.textContent = preview;
 
-            // ==========================================================
-            // Tooltip handlers
-            // ==========================================================
+            const rect = link.getBoundingClientRect();
 
-            rootNode
-                .querySelectorAll('a')
-                .forEach(link => {
+            let left = rect.left + window.scrollX;
+            const top = rect.bottom + window.scrollY + 8;
 
-                    // Don't add tooltips to TOC
-                    if (
-                        link.closest('#toc-sidebar')
-                    ) {
+            const padding = 10;
+            const tooltipWidth = 300;
+
+            const viewportWidth =
+                document.documentElement.clientWidth;
+
+            if (left + tooltipWidth + padding > viewportWidth) {
+                left = viewportWidth - tooltipWidth - padding;
+            }
+
+            if (left < padding) {
+                left = padding;
+            }
+
+            tooltip.style.left = `${left}px`;
+            tooltip.style.top = `${top}px`;
+            tooltip.style.opacity = '1';
+        }
+
+
+        function hideTooltip() {
+
+            const tooltip = document.getElementById(
+                'link-preview-tooltip'
+            );
+
+            if (tooltip) {
+                tooltip.style.opacity = '0';
+            }
+        }
+
+
+        // ======================================================
+        // Tooltip handlers
+        // ======================================================
+
+        rootNode.querySelectorAll('a').forEach(link => {
+
+            if (link.closest('#toc-sidebar')) {
+                return;
+            }
+
+            // Avoid adding duplicate handlers.
+
+            if (link.dataset.tooltipInitialized === 'true') {
+                return;
+            }
+
+            link.dataset.tooltipInitialized = 'true';
+
+            link.addEventListener('mouseenter', async () => {
+
+                try {
+
+                    const preview = await getArticlePreview(link.href);
+
+                    // Don't show an old tooltip if the pointer
+                    // has already moved to another link.
+                    if (!link.matches(':hover')) {
                         return;
                     }
 
+                    showTooltip(link, preview);
 
-                    link.addEventListener(
-                        'mouseenter',
-                        async () => {
+                } catch (error) {
 
-                            if (!link.dataset.preview) {
-
-                                try {
-
-                                    const res =
-                                        await fetch(
-                                            link.href
-                                        );
-
-                                    const html =
-                                        await res.text();
-
-                                    const parser =
-                                        new DOMParser();
-
-                                    const doc =
-                                        parser.parseFromString(
-                                            html,
-                                            'text/html'
-                                        );
-
-
-                                    const metaDesc =
-                                        doc.querySelector(
-                                            'meta[name="description"]'
-                                        );
-
-
-                                    const preview =
-                                        metaDesc
-                                            ? metaDesc.getAttribute(
-                                                'content'
-                                            )
-                                            : 'No preview available';
-
-
-                                    link.dataset.preview =
-                                        preview;
-
-                                } catch {
-
-                                    link.dataset.preview =
-                                        'Failed to load preview';
-                                }
-                            }
-
-
-                            showTooltip(
-                                link,
-                                link.dataset.preview
-                            );
-                        }
+                    console.error(
+                        'Failed to load link preview:',
+                        error
                     );
 
+                    if (link.matches(':hover')) {
+                        showTooltip(
+                            link,
+                            'Preview unavailable'
+                        );
+                    }
+                }
+            });
 
-                    link.addEventListener(
-                        'mouseleave',
-                        hideTooltip
-                    );
-
-                });
-
-        })
-
-        .catch(err => {
-
-            console.error(
-                'Error loading pages.json',
-                err
+            link.addEventListener(
+                'mouseleave',
+                hideTooltip
             );
 
         });
+
+    } catch (err) {
+
+        console.error(
+            'Error processing links:',
+            err
+        );
+
+        throw err;
+    }
 }
 
 
@@ -699,26 +599,17 @@ async function replaceWordsWithLinks(rootNode = document.body) {
 
 async function processEventDataTemplate() {
 
-    const template =
-        document.getElementById('eventData');
+    const template = document.getElementById('eventData');
 
-    if (!template) {
-        return;
-    }
+    if (!template) return;
 
-
-    const fragment =
-        template.content.cloneNode(true);
-
+    const fragment = template.content.cloneNode(true);
 
     await replaceWordsWithLinks(fragment);
 
-
-    const timeline =
-        document.getElementById('timeline');
+    const timeline = document.getElementById('timeline');
 
     if (timeline) {
-
         timeline.appendChild(fragment);
     }
 }
