@@ -1244,5 +1244,30 @@
     "name": "Människor",
     "url": "/articles/varelser/folkslag/människor.html",
     "shorthands": []
+  },
+  {
+    "name": "Rumlar Varkoshs Chaos Storage",
+    "url": "/articles/magi_och_tekniker/rumlar_varkoshs_chaos_storage.html",
+    "shorthands": []
+  },
+  {
+    "name": "Sköldpaddsfolk",
+    "url": "/articles/varelser/folkslag/sköldpaddsfolk.html",
+    "shorthands": []
+  },
+  {
+    "name": "Blomväsen",
+    "url": "/articles/varelser/väsen/blomväsen.html",
+    "shorthands": []
+  },
+  {
+    "name": "~$omväsen",
+    "url": "/articles/varelser/väsen/~$omväsen.html",
+    "shorthands": []
+  },
+  {
+    "name": "Rumlar Varkoshs Chaotic Sinkhole",
+    "url": "/articles/magi_och_tekniker/rumlar_varkoshs_chaotic_sinkhole.html",
+    "shorthands": []
   }
 ]

@@ -1,0 +1,34 @@
+[h1]
+Rumlar Varkosh’s Chaos Storage
+En trollformel skapad av @Rumlar Varkosh. Utlärd till och använd av @Varkaour Varkosh. Banlyst på grund av att det är "kaosmagi".
+
+[spell]
+Rumlar Varkosh’s Chaos Storage
+Level: 1
+School: Chaos
+Casting Time: 1 bonus action
+Range: -
+Components: V, S, M (liten Kaosylat-sten)
+Duration: Until dispelled
+
+You enchant one object, that is no bigger than 5ft, over the course of 1 minute. After this, the object is bound to you, and you can summon and de-summon it as a bonus action, wherever it is, and roll on the table below.
+
+[table]
+[1d4][Effect]
+[1][The object is covered in thick slime, you can not use it until the start of your next turn, or until it is splashed with water.]
+[2][Pointy black shards spill forth and deal 1 damage to you.]
+[3][You see flashes of someone being born, and gain 1 temporary hit points.]
+[4][A small void formed little creature sits on the object, screaming information in an unknown ancient language.]
+[end_table]
+
+ 
+ 
+**Using a higher level spell slot.** You can bind yourself to an additional object for each spell slot level above 1, and it can be 5ft bigger for each spell slot above level 1.
+[end_spell]
+
+
+
+
+
+
+

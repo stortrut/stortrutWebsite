@@ -10,3 +10,14 @@ Plötsligt kommer ett @Blomväsen ut ur regnet och in i grottan.
 Där den stod ligger 4 stycken vackra myntorkidéer. 
 
 @Varkaour äter upp sin blomma. 
+
+
+
+
+[magicItem]
+Flame Tongue
+Rarity: Rare
+Type: Weapon (any sword)
+
+You can use a bonus action to speak this magic sword's command word, causing flames to erupt from the blade.
+[end_magicItem]

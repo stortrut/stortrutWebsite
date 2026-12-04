@@ -2,11 +2,11 @@ const articleHolder = document.createElement('div');
 const textHolder = document.createElement('div');
 
 
-async function readFile(filePath) {
+// ==========================================================
+// READ FILE
+// ==========================================================
 
-    // ==========================================================
-    // Create containers
-    // ==========================================================
+async function readFile(filePath) {
 
     articleHolder.classList.add('article-content');
     document.body.appendChild(articleHolder);
@@ -15,24 +15,19 @@ async function readFile(filePath) {
     articleHolder.appendChild(textHolder);
 
 
-    // ==========================================================
-    // Read text file
-    // ==========================================================
+    const response = await fetch(filePath);
 
-const response = await fetch(filePath);
+    if (!response.ok) {
+        throw new Error(`Failed to load ${filePath}: ${response.status}`);
+    }
 
-if (!response.ok) {
-    throw new Error(`Failed to load ${filePath}: ${response.status}`);
-}
-
-const text = await response.text();
-
+    const text = await response.text();
     const lines = text.split(/\r?\n/);
 
 
-    // ==========================================================
+    // ======================================================
     // State
-    // ==========================================================
+    // ======================================================
 
     let shouldBeH1 = false;
     let shouldBeH2 = false;
@@ -42,30 +37,94 @@ const text = await response.text();
     let quoteLines = [];
 
     let insideList = false;
-    let listItems = []; 
+    let listItems = [];
 
     let insideTable = false;
-    let tableItems = []; 
+    let tableItems = [];
+    let tableIsInsideDnd = false;
+
+    let insideDndEntry = false;
+    let dndEntryType = null;
+    let dndEntryLines = [];
 
 
-    //Process every line
+    // ======================================================
+    // Process lines
+    // ======================================================
 
     for (const line of lines) {
 
+        const trimmedLine = line.trim();
 
-        //Check for table start
 
-        if (line.trim() === "[table]") {
+        // --------------------------------------------------
+        // SPELL / MAGIC ITEM START
+        // --------------------------------------------------
 
-            insideTable = true;
-            tableItems = [];
+        if (!insideDndEntry && trimmedLine === "[spell]") {
+
+            insideDndEntry = true;
+            dndEntryType = "spell";
+            dndEntryLines = [];
 
             continue;
         }
 
-        //Check for list end
+        if (!insideDndEntry && trimmedLine === "[magicItem]") {
 
-        if (line.trim() === "[end_table]") {
+            insideDndEntry = true;
+            dndEntryType = "magicItem";
+            dndEntryLines = [];
+
+            continue;
+        }
+
+
+        // --------------------------------------------------
+        // SPELL / MAGIC ITEM CONTENT
+        // --------------------------------------------------
+
+        if (insideDndEntry) {
+
+            dndEntryLines.push(line);
+
+            if (
+                (dndEntryType === "spell" && trimmedLine === "[end_spell]") ||
+                (dndEntryType === "magicItem" && trimmedLine === "[end_magicItem]")
+            ) {
+
+                dndEntryLines.pop();
+
+                createAndAddDndEntry(dndEntryType, dndEntryLines);
+
+                insideDndEntry = false;
+                dndEntryType = null;
+                dndEntryLines = [];
+            }
+
+            continue;
+        }
+
+
+        // --------------------------------------------------
+        // TABLE START
+        // --------------------------------------------------
+
+        if (trimmedLine === "[table]") {
+
+            insideTable = true;
+            tableItems = [];
+            tableIsInsideDnd = false;
+
+            continue;
+        }
+
+
+        // --------------------------------------------------
+        // TABLE END
+        // --------------------------------------------------
+
+        if (trimmedLine === "[end_table]") {
 
             if (insideTable) {
 
@@ -73,24 +132,32 @@ const text = await response.text();
 
                 insideTable = false;
                 tableItems = [];
+                tableIsInsideDnd = false;
             }
 
             continue;
         }
 
-        // In the table
+
+        // --------------------------------------------------
+        // TABLE CONTENT
+        // --------------------------------------------------
+
         if (insideTable) {
 
-            // Ignore empty lines
-            if (line.trim() !== "") {
+            if (trimmedLine !== "") {
                 tableItems.push(line);
             }
 
             continue;
         }
 
-        //Check for list start
-        if (line.trim() === "[list]") {
+
+        // --------------------------------------------------
+        // LIST START
+        // --------------------------------------------------
+
+        if (trimmedLine === "[list]") {
 
             insideList = true;
             listItems = [];
@@ -98,9 +165,12 @@ const text = await response.text();
             continue;
         }
 
-        //Check for list end
 
-        if (line.trim() === "[end_list]") {
+        // --------------------------------------------------
+        // LIST END
+        // --------------------------------------------------
+
+        if (trimmedLine === "[end_list]") {
 
             if (insideList) {
 
@@ -114,12 +184,13 @@ const text = await response.text();
         }
 
 
-        // In the list
+        // --------------------------------------------------
+        // LIST CONTENT
+        // --------------------------------------------------
 
         if (insideList) {
 
-            // Ignore empty lines
-            if (line.trim() !== "") {
+            if (trimmedLine !== "") {
                 listItems.push(line);
             }
 
@@ -127,10 +198,11 @@ const text = await response.text();
         }
 
 
+        // --------------------------------------------------
+        // QUOTE START
+        // --------------------------------------------------
 
-        // Check for quote start
-
-        if (line.trim() === "[quote]") {
+        if (trimmedLine === "[quote]") {
 
             insideQuote = true;
             quoteLines = [];
@@ -139,17 +211,15 @@ const text = await response.text();
         }
 
 
-        // ------------------------------------------------------
+        // --------------------------------------------------
         // QUOTE END
-        // ------------------------------------------------------
+        // --------------------------------------------------
 
-        if (line.trim() === "[end_quote]") {
+        if (trimmedLine === "[end_quote]") {
 
             if (insideQuote) {
 
-                createAndAddQuoteElement(
-                    quoteLines
-                );
+                createAndAddQuoteElement(quoteLines);
 
                 insideQuote = false;
                 quoteLines = [];
@@ -159,10 +229,9 @@ const text = await response.text();
         }
 
 
-        // ------------------------------------------------------
-        // If we're currently inside a quote,
-        // store the line instead of creating a <p>
-        // ------------------------------------------------------
+        // --------------------------------------------------
+        // QUOTE CONTENT
+        // --------------------------------------------------
 
         if (insideQuote) {
 
@@ -171,76 +240,68 @@ const text = await response.text();
             continue;
         }
 
-        // ------------------------------------------------------
-        // H1
-        // ------------------------------------------------------
 
-        if (line.trim() === "[h1]") {
+        // --------------------------------------------------
+        // HEADINGS
+        // --------------------------------------------------
 
+        if (trimmedLine === "[h1]") {
             shouldBeH1 = true;
-
             continue;
         }
 
-
-        // ------------------------------------------------------
-        // H2
-        // ------------------------------------------------------
-
-        if (line.trim() === "[h2]") {
-
+        if (trimmedLine === "[h2]") {
             shouldBeH2 = true;
-
             continue;
         }
 
-
-        // ------------------------------------------------------
-        // H3
-        // ------------------------------------------------------
-
-        if (line.trim() === "[h3]") {
-
+        if (trimmedLine === "[h3]") {
             shouldBeH3 = true;
-
             continue;
         }
 
 
-        // ------------------------------------------------------
-        // Create normal element
-        // ------------------------------------------------------
+        // --------------------------------------------------
+        // CREATE ELEMENT
+        // --------------------------------------------------
 
         if (shouldBeH1) {
 
             createAndAddH1Element(line);
-
             shouldBeH1 = false;
 
-        }
-
-        else if (shouldBeH2) {
+        } else if (shouldBeH2) {
 
             createAndAddH2Element(line);
-
             shouldBeH2 = false;
 
-        }
-
-        else if (shouldBeH3) {
+        } else if (shouldBeH3) {
 
             createAndAddH3Element(line);
-
             shouldBeH3 = false;
-        }
 
-        else {
+        } else {
 
             createAndAddTextElement(line);
         }
-        
-
     }
+
+
+    // ======================================================
+    // Finish unclosed D&D entry
+    // ======================================================
+
+    if (insideDndEntry && dndEntryLines.length > 0) {
+
+        console.warn(`Missing closing tag for ${dndEntryType}`);
+
+        createAndAddDndEntry(dndEntryType, dndEntryLines);
+    }
+
+
+    // ======================================================
+    // Article ready
+    // ======================================================
 
     document.dispatchEvent(new Event('articleReady'));
 }
@@ -248,15 +309,54 @@ const text = await response.text();
 
 
 // ==========================================================
-// Normal text
+// TEXT FORMATTING
+// ==========================================================
+
+function formatText(text) {
+
+    const fragment = document.createDocumentFragment();
+
+    const regex = /\*\*(.+?)\*\*/g;
+
+    let lastIndex = 0;
+    let match;
+
+
+    while ((match = regex.exec(text)) !== null) {
+
+        fragment.appendChild(
+            document.createTextNode(text.slice(lastIndex, match.index))
+        );
+
+        const bold = document.createElement("strong");
+
+        bold.textContent = match[1];
+
+        fragment.appendChild(bold);
+
+        lastIndex = regex.lastIndex;
+    }
+
+
+    fragment.appendChild(
+        document.createTextNode(text.slice(lastIndex))
+    );
+
+
+    return fragment;
+}
+
+
+
+// ==========================================================
+// NORMAL TEXT
 // ==========================================================
 
 function createAndAddTextElement(text) {
 
-    const element =
-        document.createElement("p");
+    const element = document.createElement("p");
 
-    element.textContent = text;
+    element.appendChild(formatText(text));
 
     textHolder.appendChild(element);
 }
@@ -269,12 +369,11 @@ function createAndAddTextElement(text) {
 
 function createAndAddH1Element(text) {
 
-    const element =
-        document.createElement("h1");
-
-    element.textContent = text;
+    const element = document.createElement("h1");
 
     element.classList.add("title");
+
+    element.appendChild(formatText(text));
 
     textHolder.appendChild(element);
 }
@@ -287,10 +386,9 @@ function createAndAddH1Element(text) {
 
 function createAndAddH2Element(text) {
 
-    const element =
-        document.createElement("h2");
+    const element = document.createElement("h2");
 
-    element.textContent = text;
+    element.appendChild(formatText(text));
 
     textHolder.appendChild(element);
 }
@@ -303,121 +401,329 @@ function createAndAddH2Element(text) {
 
 function createAndAddH3Element(text) {
 
-    const element =
-        document.createElement("h3");
+    const element = document.createElement("h3");
 
-    element.textContent = text;
+    element.appendChild(formatText(text));
 
     textHolder.appendChild(element);
 }
 
 
 
-// Add quote
+// ==========================================================
+// SPELLS AND MAGIC ITEMS
+// ==========================================================
 
-function createAndAddQuoteElement(lines) {
+function createAndAddDndEntry(type, lines) {
 
-    // ------------------------------------------------------
-    // Remove empty lines at beginning/end
-    // ------------------------------------------------------
+    lines = [...lines];
 
-    while (
-        lines.length > 0 &&
-        lines[0].trim() === ""
-    ) {
+
+    while (lines.length > 0 && lines[0].trim() === "") {
         lines.shift();
     }
 
-    while (
-        lines.length > 0 &&
-        lines[lines.length - 1].trim() === ""
-    ) {
+    while (lines.length > 0 && lines[lines.length - 1].trim() === "") {
+        lines.pop();
+    }
+
+    if (lines.length === 0) return;
+
+
+    // ------------------------------------------------------
+    // Title
+    // ------------------------------------------------------
+
+    const title = lines.shift().trim();
+
+
+    // ------------------------------------------------------
+    // Create card
+    // ------------------------------------------------------
+
+    const card = document.createElement("div");
+
+    card.classList.add("dnd-entry");
+
+    if (type === "spell") {
+        card.classList.add("dnd-spell-card");
+    } else {
+        card.classList.add("dnd-magic-item-card");
+    }
+
+
+    // ------------------------------------------------------
+    // Header
+    // ------------------------------------------------------
+
+    const header = document.createElement("div");
+
+    header.classList.add("dnd-entry-header");
+
+
+    const heading = document.createElement("h2");
+
+    heading.classList.add("dnd-entry-title");
+
+    heading.appendChild(formatText(title));
+
+    header.appendChild(heading);
+
+
+    const typeLabel = document.createElement("div");
+
+    typeLabel.classList.add("dnd-entry-type");
+
+    typeLabel.textContent = type === "spell"
+        ? "SPELL"
+        : "MAGIC ITEM";
+
+    header.appendChild(typeLabel);
+
+    card.appendChild(header);
+
+
+    // ------------------------------------------------------
+    // Separate metadata and description
+    // ------------------------------------------------------
+
+    const metadata = [];
+    const description = [];
+
+    let readingMetadata = true;
+
+
+    for (const line of lines) {
+
+        if (readingMetadata && line.trim() === "") {
+            readingMetadata = false;
+            continue;
+        }
+
+        if (
+            readingMetadata &&
+            line.includes(":") &&
+            line.trim() !== "[table]"
+        ) {
+
+            const separator = line.indexOf(":");
+
+            metadata.push({
+                label: line.slice(0, separator).trim(),
+                value: line.slice(separator + 1).trim()
+            });
+
+        } else {
+
+            readingMetadata = false;
+            description.push(line);
+        }
+    }
+
+
+    // ------------------------------------------------------
+    // Metadata
+    // ------------------------------------------------------
+
+    if (metadata.length > 0) {
+
+        const metadataContainer = document.createElement("div");
+
+        metadataContainer.classList.add("dnd-entry-metadata");
+
+
+        for (const item of metadata) {
+
+            const metadataItem = document.createElement("div");
+
+            metadataItem.classList.add("dnd-metadata-item");
+
+
+            const label = document.createElement("span");
+
+            label.classList.add("dnd-metadata-label");
+            label.appendChild(formatText(item.label));
+
+
+            const value = document.createElement("span");
+
+            value.classList.add("dnd-metadata-value");
+            value.appendChild(formatText(item.value));
+
+
+            metadataItem.appendChild(label);
+            metadataItem.appendChild(value);
+
+            metadataContainer.appendChild(metadataItem);
+        }
+
+
+        card.appendChild(metadataContainer);
+    }
+
+
+    // ------------------------------------------------------
+    // Description and embedded tables
+    // ------------------------------------------------------
+
+    if (description.length > 0) {
+
+        const descriptionContainer = document.createElement("div");
+
+        descriptionContainer.classList.add("dnd-entry-description");
+
+
+        let paragraphLines = [];
+        let insideTable = false;
+        let tableLines = [];
+
+
+        function addParagraph() {
+
+            if (paragraphLines.length === 0) return;
+
+            const paragraph = document.createElement("p");
+
+            paragraph.appendChild(
+                formatText(paragraphLines.join(" "))
+            );
+
+            descriptionContainer.appendChild(paragraph);
+
+            paragraphLines = [];
+        }
+
+
+        for (const line of description) {
+
+            const trimmedLine = line.trim();
+
+
+            // Start an embedded table.
+            if (trimmedLine === "[table]") {
+
+                addParagraph();
+
+                insideTable = true;
+                tableLines = [];
+
+                continue;
+            }
+
+
+            // End an embedded table.
+            if (trimmedLine === "[end_table]") {
+
+                if (insideTable) {
+
+                    const table = createTableElement(tableLines);
+
+                    descriptionContainer.appendChild(table);
+
+                    insideTable = false;
+                    tableLines = [];
+                }
+
+                continue;
+            }
+
+
+            // Collect table rows.
+            if (insideTable) {
+
+                if (trimmedLine !== "") {
+                    tableLines.push(line);
+                }
+
+                continue;
+            }
+
+
+            // Normal description text.
+            if (trimmedLine === "") {
+
+                addParagraph();
+
+            } else {
+
+                paragraphLines.push(trimmedLine);
+            }
+        }
+
+
+        addParagraph();
+
+
+        // Handle a table without a closing tag.
+        if (insideTable && tableLines.length > 0) {
+
+            console.warn("Missing [end_table] tag inside D&D entry");
+
+            descriptionContainer.appendChild(
+                createTableElement(tableLines)
+            );
+        }
+
+
+        card.appendChild(descriptionContainer);
+    }
+
+
+    textHolder.appendChild(card);
+}
+
+
+
+// ==========================================================
+// QUOTES
+// ==========================================================
+
+function createAndAddQuoteElement(lines) {
+
+    lines = [...lines];
+
+
+    while (lines.length > 0 && lines[0].trim() === "") {
+        lines.shift();
+    }
+
+    while (lines.length > 0 && lines[lines.length - 1].trim() === "") {
         lines.pop();
     }
 
 
-    // ------------------------------------------------------
-    // Find author
-    //
-    // Last non-empty line beginning with "-"
-    //
-    // Example:
-    //
-    // -Hitachi
-    // ------------------------------------------------------
-
     let author = "";
+
 
     if (lines.length > 0) {
 
-        const lastLine =
-            lines[lines.length - 1].trim();
+        const lastLine = lines[lines.length - 1].trim();
 
         if (lastLine.startsWith("-")) {
 
-            author =
-                lastLine
-                    .substring(1)
-                    .trim();
+            author = lastLine.substring(1).trim();
 
             lines.pop();
         }
     }
 
 
-    // ------------------------------------------------------
-    // Create quote container
-    // ------------------------------------------------------
-
-    const quote =
-        document.createElement("blockquote");
+    const quote = document.createElement("blockquote");
 
     quote.classList.add("custom-quote");
 
 
-    // ------------------------------------------------------
-    // Create quote text
-    // ------------------------------------------------------
-
-    const quoteText =
-        document.createElement("div");
+    const quoteText = document.createElement("div");
 
     quoteText.classList.add("quote-text");
 
 
-    // Remove unnecessary empty lines
-    while (
-        lines.length > 0 &&
-        lines[0].trim() === ""
-    ) {
-        lines.shift();
-    }
-
-    while (
-        lines.length > 0 &&
-        lines[lines.length - 1].trim() === ""
-    ) {
-        lines.pop();
-    }
-
-
-    // ------------------------------------------------------
-    // Add each quote line
-    // ------------------------------------------------------
-
     for (let i = 0; i < lines.length; i++) {
 
-        quoteText.appendChild(
-            document.createTextNode(
-                lines[i]
-            )
-        );
+        quoteText.appendChild(formatText(lines[i]));
 
         if (i < lines.length - 1) {
-
-            quoteText.appendChild(
-                document.createElement("br")
-            );
+            quoteText.appendChild(document.createElement("br"));
         }
     }
 
@@ -425,63 +731,39 @@ function createAndAddQuoteElement(lines) {
     quote.appendChild(quoteText);
 
 
-    // ------------------------------------------------------
-    // Author
-    // ------------------------------------------------------
-
     if (author !== "") {
 
-        const quoteAuthor =
-            document.createElement("div");
+        const quoteAuthor = document.createElement("div");
 
-        quoteAuthor.classList.add(
-            "quote-author"
-        );
+        quoteAuthor.classList.add("quote-author");
 
-        quoteAuthor.textContent =
-            "— " + author;
+        quoteAuthor.appendChild(formatText("— " + author));
 
-        quote.appendChild(
-            quoteAuthor
-        );
+        quote.appendChild(quoteAuthor);
     }
 
 
-    // ------------------------------------------------------
-    // Add quote to page
-    // ------------------------------------------------------
-
     textHolder.appendChild(quote);
-
-
-
-
-
-
-
-
-
 }
 
 
 
+// ==========================================================
+// LISTS
+// ==========================================================
 
-// Add list element
 function createAndAddListElement(items) {
 
-    const list =
-        document.createElement("ul");
+    const list = document.createElement("ul");
 
     list.classList.add("custom-list");
 
 
     for (const item of items) {
 
-        const listItem =
-            document.createElement("li");
+        const listItem = document.createElement("li");
 
-        listItem.textContent =
-            item;
+        listItem.appendChild(formatText(item));
 
         list.appendChild(listItem);
     }
@@ -491,31 +773,53 @@ function createAndAddListElement(items) {
 }
 
 
-function createAndAddTableElement(items) {
+
+// ==========================================================
+// TABLES
+// ==========================================================
+
+// Creates a table element without automatically adding it to textHolder.
+// This allows tables to be placed inside spell and magic-item cards.
+
+function createTableElement(items) {
 
     const table = document.createElement("table");
+
     table.classList.add("custom-table");
+
 
     for (const line of items) {
 
         const row = document.createElement("tr");
 
-        // Extract everything between [ and ]
         const cells = line.match(/\[([^\]]*)\]/g) || [];
+
 
         for (const cellText of cells) {
 
             const cell = document.createElement("td");
 
-            // Remove the surrounding [ ]
-            cell.textContent = cellText.slice(1, -1);
+            cell.appendChild(
+                formatText(cellText.slice(1, -1))
+            );
 
             row.appendChild(cell);
         }
 
+
         table.appendChild(row);
     }
 
-    textHolder.appendChild(table);
+
+    return table;
 }
 
+
+// Creates a normal article table.
+
+function createAndAddTableElement(items) {
+
+    textHolder.appendChild(
+        createTableElement(items)
+    );
+}

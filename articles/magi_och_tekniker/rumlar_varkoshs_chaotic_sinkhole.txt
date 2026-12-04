@@ -1,0 +1,35 @@
+[h1]
+Rumlar Varkosh’s Chaotic Sinkhole
+
+En trollformel skapad av @Rumlar Varkosh. Utlärd till och använd av @Varkaour Varkosh. Banlyst på grund av att det är "kaosmagi".
+
+[spell]
+Rumlar Varkosh’s Chaos Storage
+Level: 1
+School: Chaos
+Casting Time: 1 action
+Range: 30 feet
+Components: V, S, M (1 “Kaosylat-sten” worth **100gp**, which the spell consumes)
+Duration: Concentration, 1 minute
+
+Throwing the stone, you cause ancient chaotic magic to spill out of the ground at a point within range. 
+
+Each creature in a circle with the diameter based on what you roll on the table, originating from the point makes a Charisma saving throw. On a failed save, a target takes 2d8 Necrotic damage and have their speed reduced by 15 feet until the start of its next turn. On a successful save, a target takes half as much damage only.
+
+Any creature entering the area before the spell ends, or ends their turn there, repeats the saving throw.
+
+[table]
+[1d4][Diameter]
+[1][5 feet]
+[2][5 feet]
+[3][15 feet]
+[4][25 feet]
+[end_table]
+
+**Using a higher level spell slot.** The damage increases by 1d8 for each spell slot level above 1.
+[end_spell]
+
+
+
+
+

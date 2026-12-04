@@ -273,11 +273,17 @@ div>a {
 
 
 /* -------------------------------------- */
+/* -------------------------------------- */
+/* TABLES */
+/* -------------------------------------- */
+
 .custom-table {
+    display: table;
     width: 70%;
     border-collapse: collapse;
     color: #000000;
     table-layout: fixed;
+    margin: 30px 0 !important;
 }
 
 .custom-table td {
@@ -295,4 +301,199 @@ div>a {
 
 .custom-table tr:first-child {
     font-weight: bold;
+}
+
+
+/* Extra spacing inside spells and magic items */
+
+/* Tables inside spells and magic items */
+.dnd-entry-description .custom-table {
+    width: 100%;
+    max-width: 100%;
+    margin: 30px auto !important;
+    border-collapse: collapse;
+    table-layout: auto;
+    font-size: 14px;
+    color: #000000;
+}
+
+.dnd-entry-description .custom-table td {
+    padding: 8px 12px;
+    text-align: center;
+    vertical-align: middle;
+}
+
+.dnd-entry-description .custom-table tr:first-child {
+    font-weight: bold;
+}
+
+
+
+/* ==========================================================
+   D&D SPELLS AND MAGIC ITEMS
+   ========================================================== */
+
+.dnd-entry {
+    position: relative;
+    max-width: 800px;
+    margin: 35px auto;
+    padding: 24px 30px;
+    box-sizing: border-box;
+
+    background: #f7edda;
+    color: #382817;
+
+    border: 2px solid #a77b38;
+    border-radius: 5px;
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.12),
+        inset 0 0 25px rgba(164, 120, 55, 0.08);
+
+    line-height: 1.6;
+}
+
+
+/* ----------------------------------------------------------
+   Header
+   ---------------------------------------------------------- */
+
+.dnd-entry-header {
+    border-bottom: 2px solid #a77b38;
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.dnd-entry-title {
+    margin: 0;
+    padding: 0;
+
+    font-family: 'Cinzel', serif;
+    font-size: 30px;
+    color: #6d431b;
+
+    border: none;
+    text-shadow: 1px 1px 0 #d8bd83;
+}
+
+.dnd-entry-type {
+    margin-top: 3px;
+
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+
+    color: #9a7138;
+}
+
+
+/* ----------------------------------------------------------
+   Metadata
+   ---------------------------------------------------------- */
+
+.dnd-entry-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 20px;
+
+    padding: 12px 0 16px;
+    margin-bottom: 12px;
+
+    border-bottom: 1px solid #c5a36d;
+}
+
+.dnd-metadata-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.dnd-metadata-label {
+    font-family: 'Cinzel', serif;
+    font-size: 16px;
+    font-weight: bold;
+    color: #8a5c20;
+}
+
+.dnd-metadata-value {
+    font-size: 15px;
+    color: #382817;
+}
+
+
+/* ----------------------------------------------------------
+   Description
+   ---------------------------------------------------------- */
+
+.dnd-entry-description p {
+    max-width: none;
+    margin: 10px 0;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.dnd-entry-description p:first-child {
+    margin-top: 0;
+}
+
+.dnd-entry-description p:last-child {
+    margin-bottom: 0;
+}
+
+
+/* ----------------------------------------------------------
+   Spell-specific styling
+   ---------------------------------------------------------- */
+
+.dnd-spell-card {
+    border-top: 5px solid #8a6330;
+}
+
+
+/* ----------------------------------------------------------
+   Magic-item-specific styling
+   ---------------------------------------------------------- */
+
+.dnd-magic-item-card {
+    background: #f5ead2;
+    border: 3px double #a77b38;
+
+    box-shadow:
+        0 3px 8px rgba(0, 0, 0, 0.12),
+        inset 0 0 30px rgba(164, 120, 55, 0.12);
+}
+
+.dnd-magic-item-card .dnd-entry-title {
+    color: #70451e;
+}
+
+.dnd-magic-item-card .dnd-entry-header {
+    border-bottom-style: double;
+    border-bottom-width: 3px;
+}
+.dnd-entry-description .custom-table {
+    margin-top: 25px;
+    margin-bottom: 25px;
+}
+
+/* ----------------------------------------------------------
+   Mobile
+   ---------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+    .dnd-entry {
+        padding: 18px;
+        margin: 25px auto;
+    }
+
+    .dnd-entry-title {
+        font-size: 24px;
+    }
+
+    .dnd-entry-metadata {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
 }
