@@ -282,7 +282,7 @@ div>a {
     width: 70%;
     border-collapse: collapse;
     color: #000000;
-    table-layout: fixed;
+    table-layout: auto;
     margin: 30px 0 !important;
 }
 

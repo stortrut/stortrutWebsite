@@ -2,8 +2,13 @@
 Blomväsen
 
 Blomväsen är små andliga beskyddare av @La'mi som sägs ta hand om växten eller platsen. 
-Varje vacker blomma och varje grönskande trädgård i Kvillby sägs ha ett blomväsen. 
-
-De syns sällan, och vidskepliga personer lägger ofta stor betydelse när ett blomväsen visar sig. 
+Varje vacker blomma och varje grönskande trädgård i @Kvillby sägs ha ett blomväsen. De syns sällan, och vidskepliga personer lägger ofta stor betydelse när ett blomväsen visar sig. 
 
 
+[table]
+[Person][Tolkning]
+[Himmel][Han brukar ofta spela musik under solfestivaler då folket i @Kvillby plockar stora mängder blommor till blomvärk. För två år sedan plockades många blommor som skyddades av blomväsen, och året därpå spöregnade det under samma tid. Himmel tolkade det som ett tecken att man aldrig ska plocka en blomma med ett blomväsen på.]
+[Varkaour][Han tror inte på vidskepliga ting. Han tror på magin.]
+[Merizolas][Han flög en gång längs med skogsgränsen och såg en stor grupp av blåklockor som stod upp, med ett blomväsen i mitten som pekade bortåt. Han följde vägen och hittade en nyligen uppbränd brasa.]
+[Tälleseg][Hon såg ett blomväsen vid en ledsen sockerlilja i staden.]	
+[end_table]

@@ -3,21 +3,40 @@ Session 2 - Middag med Tungbon
 
 Spelad: 2026-10-07
 
-Gruppen står i grottan och väntar på att regnet ska lätta.
+Gruppen står i grottan och väntar på att regnet ska lätta, det är som sagt otur att gå ut under ett skyfall.
 
-Plötsligt kommer ett @Blomväsen ut ur regnet och in i grottan. 
+Plötsligt kommer ett litet @Blomväsen ut ur regnet och in i grottan och börjar prata. 
 
-Där den stod ligger 4 stycken vackra myntorkidéer. 
+[quote]
+"La'mi, La'mi, La'mi, La'mi. 
+Lyssna, ska ni, ska ni, ska ni, ska ni. 
+ 
+Ni är kupans starkaste. La'mi glad. 
+Styrka i mängd, har ni, har ni, har ni, har ni. 
+ 
+Men La'mi svag. La'mi hjälp måste ha. 
+Från ni, från ni, från ni, från ni, från ni. 
+ 
+Kylan kommer snart. Kupans öde oklart. 
+"La'mi vill prata med ni, med ni, med ni, med ni.
+ 
+Månen full, 11 dar. Var där! 
+För La'mi, La'mi La'mi, La'mi, La'mi" 
 
-@Varkaour äter upp sin blomma. 
+-Blomväsen
+[end_quote]
+
+Blomväsendet försvinner. Och där den stod ligger nu 4 stycken vackra bronsfärgade blommor - @myntorkidé. Kända för att vara den absolut svåraste blomman att ta hand om, men färgas till silver eller guld desto bättre den mår.  
+
+@Varkaour äter upp sin blomma.
+
+[h2]
+Gröna Kupan
+Familjen blad driver detta värdshus. Och det är känt även utanför Kvillby, för sin fantastiska mat och goda egenbryggda honungsmjöd.
 
 
 
 
-[magicItem]
-Flame Tongue
-Rarity: Rare
-Type: Weapon (any sword)
 
-You can use a bonus action to speak this magic sword's command word, causing flames to erupt from the blade.
-[end_magicItem]
+
+
