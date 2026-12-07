@@ -1,0 +1,28 @@
+[h1]
+Årets sista blomster
+
+
+[spell]
+Årets Sista Blomster / Song of the Flower Sprits
+Level: Cantrip
+School: Team spell, Conjuration
+Casting Time: 1 action, or reaction when cast as part of another team spell.
+Range: 30
+Components: V
+Duration: Instantaneous 
+
+You create the melody of the flower spirits, calling them to your aid.
+
+As an Action, or Reaction if someone within range casts a team spell, choose a patch of flowers within range. You form a **magical connection** to the flower spirits bound to those flowers.
+
+You can choose to spend 1 hour casting this spell, as part of a short rest, focusing on a specific patch of flowers. For the next 12 hours, when you cast this spell and that patch of flowers is the target, the range is increased to 90 feet.
+
+You can only have one patch of flowers focused on in this way at a time.
+[end_spell]
+
+
+
+
+
+
+
