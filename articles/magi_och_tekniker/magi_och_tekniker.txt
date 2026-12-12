@@ -1,0 +1,35 @@
+[h1]
+Magi och Tekniker
+
+Här en lista på unika "spells" och "abilities" från kampanjerna som utspelar sig i @Nasyodo.
+
+[h2]
+Magi
+
+[h3]
+Kategorier
+
+[list]
+@Kaosmagi
+@Själskontrakt
+[end_list]
+
+[h3]
+Spells
+
+[list]
+@Pong Pong's Wave of Sound
+@Rumlar Varkosh's Chaos Storage
+@Rumlar Varkosh's Chaotic Sinkhole
+@Årets Sista Blomster
+@Hivebind
+@Thorned Smite
+[end_list]
+
+
+[h2]
+Förmågor
+
+[list]
+@De tio Flatteknikerna
+[end_list]

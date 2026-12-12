@@ -1,0 +1,20 @@
+﻿[h1]
+Blommor i Kvillby
+
+@Kvillby har många olika sorters blommor. På grund av stadens starka koppling till @La'mi så har ofta den symboliska eller religiösa betydelsen av blommorna stor inverkan på kulturen.
+
+[table]
+[Art][Beskrivning][Symbolism]
+[Sockerlilja][En mycket söt lilja som producerar mycket nektar. Rosa och vita nyanser. Täcker området runt Kvillstenen.][Säkerhet och gemenskap.]
+
+[Linblommor][Små blå blommor som växer på en hög gräsliknande växt.][Kvillbys bönder, arbete, det simpla livet.]
+
+[Brinksippa][Små orangea sippor med tjocka blad som växer vid bäckstränder.][Otur och illdåd. Det sägs att barn alltid drunknar där brinksippan växer.]
+
+[][][]
+
+[][][]
+
+[end_table]
+
+

@@ -10,7 +10,7 @@ Valven och dess landskap är fyllda med tusentals olika varelser och folkslag.
 @Tennôsar
 @Pandafolk
 @Dvärgar
-@Alver
+@Gnom
 @Sandalv
 @Skogsfolk
 @Fältfolk

@@ -1,11 +1,12 @@
-[h1]
+﻿[h1]
 Karoon
 
 En helig gud av frälsande och barmhärtighet. Men ses även som en symbol för ansvar. Karoons vanligaste symbol är två händer som omfamnar en ond ande.
 
 
 [h2]
-Före detta väktare av @Skärsfloden. Skonar syndiga själar som ber om förlåtelse i @Skärslanden.
+Före detta väktare av Skärsfloden
+Enligt legenden så började Karoon som en väktare av Skärsfloden, och skyddade Skärslanden från inkräktare och onda andar. Men nu som gud så skonar hon syndiga själar som ber om förlåtelse i när de korsar Skärsfloden.
 
 [quote]
 Karoons famn.
@@ -19,3 +20,7 @@ Relaterade Föremål
 @Karoons Demonfångarkrona
 @Demonfrälsaren
 [end_list]
+
+[h2]
+Kända följare
+@Hektor Kostos var en av Karoons "Frälsare" - den högsta titeln som kan utses till en följare av Karoon.

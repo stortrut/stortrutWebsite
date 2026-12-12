@@ -1,0 +1,17 @@
+﻿[h1]
+Lom Tungbon
+Lom Tungbon är en medelåldrig @gnom vars familj har odlat bin i generationer. Hans företag producerar och säljer honung, vax, och linolja till närliggande byar och städer.
+
+Hans företag @Tungbons Bifarm är enormt viktig för stadens ekonomi, och han har därför stor kontroll över till exempel matpriserna.
+
+[h2]
+Sessions
+I @Session 2 C3 träffade gruppen Tungbon på värdshuset @Gröna Kupan. Ett antal rykten introducerades då av spelarna.
+
+[table]
+[Karaktär][Rykte]
+[@Merízolás][För att utöka sina bifarmer, sägs det att Tungbon stjäl vilda bi-drottningar från skogen, för att flytta bina.]
+[@Himmel][När @Himmel flyttade till @Kvillby så var det snack om vem som skulle ärva Tongbons företag. Av någon anledning var det en son som inte fick vara med i arvet.]
+[@Tälleseg][Det sägs att Tungbon kanske ska ta patent på bifarmandet, så att ingen annan kan göra något liknande.]
+[@Varkaour][@Rumlar Varkosh investerade i Tungbons företag och var även god vän med Tungbon]
+[end_table]

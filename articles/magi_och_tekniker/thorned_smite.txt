@@ -1,0 +1,30 @@
+[h1]
+Thorned Smite
+
+Helig magi given av @La'mi till @Merízolás.
+
+@Merízolás fick den @session 3 C3.
+
+
+[spell]
+Thorned Smite
+Level: 1
+School: Transmutation, team spell
+Casting Time: Bonus Action, or reaction when cast as part of another team spell.
+Range: 30 feet
+Components: V, S
+Duration: Instantaneous
+
+As an Bonus Action, or Reaction if someone within range casts or becomes the target of a team spell, you form a magical connection with an ally within range, as you create thorny vines lashing out towards your ally.
+
+Make a single melee spell attack against the creatures between you and the ally. On a hit, the targets takes 1d6 Piercing damage, and if it is Large or Smaller, you can pull them up to 20 feet closer to you or the ally.
+
+Or you can choose to pull yourself up to 20 feet towards the ally.
+
+**Team Spell.** If an ally besides your target is connected through the team spell, creatures between those allies are also affected.
+
+If 2 or more allies are connected, and a closed shape is created between you all, all creatures inside that shape are also affected, and can be pulled to any ally of your choice, if hit.
+
+**Using a higher level spell slot.** The damage increases by 1d6 for each spell slot level above 1.
+
+[end_spell]

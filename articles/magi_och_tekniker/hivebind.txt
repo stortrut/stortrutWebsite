@@ -1,0 +1,28 @@
+[h1]
+Hivebind
+
+Helig magi given av @La'mi till @Tälleseg.
+
+@Tälleseg fick den @session 3 C3.
+
+
+[spell]
+Hivebind
+Level: 1
+School: Abjuration, team spell
+Casting Time: 1 action, or reaction when cast as part of another team spell.
+Range: 60 feet
+Components: V, S, M (a vial of honey worth 5 gp which the spell consumes)
+Duration: Instantaneous
+
+As an Action, or Reaction if someone within range casts or becomes the target of a team spell, you form a magical connection with an ally within range.
+
+The ally regains a number of Hit Points equal to 2d4 plus your spellcasting ability modifier.
+
+**Team Spell.** If an ally besides your target is connected through the team spell, those allies are also healed.
+
+If 2 or more allies are connected, and a closed shape is created between you all, all creatures inside that shape must succeed on a Wisdom saving throw or have the Restrained condition until the start of your next turn.
+
+
+**Using a higher level spell slot.** The healing increases by 1d4 for each spell slot level above 1.
+[end_spell]

@@ -1,9 +1,12 @@
 ﻿[h1]
 Syrsling
+Syrslingar är humanoida små syrs-liknande varelser. 
+
+Deras vetenskapliga namn är gryllus sapiens. Namngedd av @Tälleseg.
 
 [h2]
 Biologi
-Syrslingar är humanoida små syrs-liknande varelser. De har hård beige-grön hud, med medellånga antenner och långa kraftiga insektsben gjorda för att hoppa långt med. De har ett par svaga vingar som de i teorin kan flyga väldigt korta sträckor med, men används istället oftast till att spela stråkliknande ljud.
+De har hård beige-grön hud, med medellånga antenner och långa kraftiga insektsben gjorda för att hoppa långt med. De har ett par svaga vingar som de i teorin kan flyga väldigt korta sträckor med, men används istället oftast till att spela stråkliknande ljud.
  
 De har vassa knivliknande armar som de använder för att attackera och försvara sig själva.
 

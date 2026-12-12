@@ -1,6 +1,8 @@
 [h1]
 Årets sista blomster
+En låt skriven av @Himmel år 975 4.TP. En låt om årstiderna och hoppet som kommer efter vintern.
 
+Han blev klar med den i @session 3 C3.
 
 [spell]
 Årets Sista Blomster / Song of the Flower Sprits
@@ -13,7 +15,7 @@ Duration: Instantaneous
 
 You create the melody of the flower spirits, calling them to your aid.
 
-As an Action, or Reaction if someone within range casts a team spell, choose a patch of flowers within range. You form a **magical connection** to the flower spirits bound to those flowers.
+As an Action, or Reaction if someone within range casts or becomes the target of a team spell, choose a patch of flowers within range. You form a **magical connection** to the flower spirits bound to those flowers.
 
 You can choose to spend 1 hour casting this spell, as part of a short rest, focusing on a specific patch of flowers. For the next 12 hours, when you cast this spell and that patch of flowers is the target, the range is increased to 90 feet.
 

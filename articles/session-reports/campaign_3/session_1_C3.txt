@@ -1,7 +1,14 @@
 ﻿[h1]
 Session 1 - Det regnar i Kvillby
 
-Regnet börjar falla över den lilla staden @Kvillby.
+Regnet börjar falla över den lilla staden @Kvillby. En liten stad i @Bäckdal.
+
+
+**Spelad: ** 2026-09-27.
+**Tid i världen:** 1 kväll, (18/6/975)
+
+
+
 
 [h2]
 Stulna föremål

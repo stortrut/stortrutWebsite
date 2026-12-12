@@ -13,11 +13,75 @@
 </head>
 
 <body>
+
     <script 
         src="/scripts/scripts-for-all/scriptforall.js" >
     </script>
 
 
+
+    <h2 class="campaign-sessions-title">Relevanta Länkar</h2>
+
+    <div class="session-holder">
+        <div class="article-button" data-article="Kvillby"></div>
+        <div class="article-button" data-article="La'mi"></div>     
+        <div class="article-button" data-article="Lom Tungbon"></div>    
+        <div class="article-button" data-article="Gudar"></div>     
+    </div>
+
+
+<script>
+document.querySelectorAll('.article-button').forEach(holder => {
+
+    const articleName = holder.dataset.article
+        .trim()
+        .toLowerCase()
+        .replace(/[_-]/g, ' ');
+
+    fetch('/articles/pages.json')
+        .then(response => response.json())
+        .then(pages => {
+
+            const article = pages.find(page => {
+
+                const name = (page.name || '')
+                    .toLowerCase()
+                    .replace(/[_-]/g, ' ')
+                    .trim();
+
+                const filename = (page.url || '')
+                    .split('/')
+                    .pop()
+                    .replace('.html', '')
+                    .replace(/[_-]/g, ' ')
+                    .toLowerCase()
+                    .trim();
+
+                return name === articleName ||
+                       filename === articleName;
+            });
+
+            if (!article) {
+                console.warn('Article not found:', holder.dataset.article);
+                return;
+            }
+
+            const button = document.createElement('button');
+
+            button.textContent = holder.dataset.article;
+            button.className = 'top-bar-button';
+
+            button.onclick = () => {
+                window.location.href = article.url;
+            };
+
+            holder.appendChild(button);
+
+        })
+        .catch(error => console.error('Error loading pages:', error));
+
+});
+</script>
 
 
 

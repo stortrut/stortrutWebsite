@@ -1119,7 +1119,7 @@
   },
   {
     "name": "Kvillby",
-    "url": "/articles/geografi/provinser/bäckdal/kvillby.html",
+    "url": "/articles/geografi/provinser/bäckdal/kvillby/kvillby.html",
     "shorthands": []
   },
   {
@@ -1131,7 +1131,8 @@
     "name": "Himmel Tvint",
     "url": "/articles/characters/campaign_3/kvillbys_kämpar/himmel_tvint.html",
     "shorthands": [
-      "Himmel"
+      "Himmel",
+      "Himmels"
     ]
   },
   {
@@ -1172,12 +1173,12 @@
   },
   {
     "name": "Bäckdals Skola För Vägskapare",
-    "url": "/articles/geografi/provinser/bäckdal/bäckdals_skola_för_vägskapare.html",
+    "url": "/articles/geografi/provinser/bäckdal/kavatsa/bäckdals_skola_för_vägskapare.html",
     "shorthands": []
   },
   {
     "name": "Kavatsa",
-    "url": "/articles/geografi/provinser/bäckdal/kavatsa.html",
+    "url": "/articles/geografi/provinser/bäckdal/kavatsa/kavatsa.html",
     "shorthands": []
   },
   {
@@ -1283,6 +1284,78 @@
   {
     "name": "Myntorkidé",
     "url": "/articles/växter/myntorkidé.html",
+    "shorthands": []
+  },
+  {
+    "name": "Magi Och Tekniker",
+    "url": "/articles/magi_och_tekniker/magi_och_tekniker.html",
+    "shorthands": []
+  },
+  {
+    "name": "Pong Pong's Wave Of Sound",
+    "url": "/articles/magi_och_tekniker/pong_pong's_wave_of_sound.html",
+    "shorthands": []
+  },
+  {
+    "name": "Rumlar Varkosh's Chaos Storage",
+    "url": "/articles/magi_och_tekniker/rumlar_varkosh's_chaos_storage.html",
+    "shorthands": []
+  },
+  {
+    "name": "Rumlar Varkosh's Chaotic Sinkhole",
+    "url": "/articles/magi_och_tekniker/rumlar_varkosh's_chaotic_sinkhole.html",
+    "shorthands": []
+  },
+  {
+    "name": "Hivebind",
+    "url": "/articles/magi_och_tekniker/hivebind.html",
+    "shorthands": []
+  },
+  {
+    "name": "Kejsarriket",
+    "url": "/articles/geografi/valven/kejsarriket.html",
+    "shorthands": []
+  },
+  {
+    "name": "Thorned Smite",
+    "url": "/articles/magi_och_tekniker/thorned_smite.html",
+    "shorthands": []
+  },
+  {
+    "name": "Regler",
+    "url": "/articles/meta/regler.html",
+    "shorthands": []
+  },
+  {
+    "name": "Lom Tungbon",
+    "url": "/articles/characters/campaign_3/lom_tungbon.html",
+    "shorthands": [
+      "Tungbon"
+    ]
+  },
+  {
+    "name": "Tungbons Bifarm",
+    "url": "/articles/characters/campaign_3/tungbons_bifarm.html",
+    "shorthands": []
+  },
+  {
+    "name": "Gröna Kupan",
+    "url": "/articles/geografi/provinser/bäckdal/kvillby/gröna_kupan.html",
+    "shorthands": []
+  },
+  {
+    "name": "Gnom",
+    "url": "/articles/varelser/folkslag/gnom.html",
+    "shorthands": []
+  },
+  {
+    "name": "Blommor I Kvillby",
+    "url": "/articles/växter/blommor_i_kvillby.html",
+    "shorthands": []
+  },
+  {
+    "name": "Setano",
+    "url": "/articles/gudar/setano.html",
     "shorthands": []
   }
 ]

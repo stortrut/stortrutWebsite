@@ -1,11 +1,28 @@
 ﻿[h1]
 Session 3 - En vecka i Kvillby
 
-Spelad: 2026-12-05
+
+Gruppen spenderar en vecka "down time" i @Kvillby. Och pratar sedan med @La'mi vid Kvillstenen.
+
+
+**Spelad: ** 2026-12-05.
+**Tid i världen:** 11 dagar, (19e till 30/6/975)
+
+
+[h2]
+Slumpmässiga tankar om varandra
+[table]
+[Namn][Vad de gillar med någon annan][Vad de vill bli omtyckta för]
+[Varkaour][Han gillar att Tälleseg är omtänksam.][Han hoppas att Tälleseg kan se förbi de ytliga delarna av hans personlighet, och känna honom på djupet.]
+[Tälleseg][Hon gillar att Himmel verkar ödmjuk.][Hon hoppas att Himmel inte tror att hon vill vara själv, eftersom hon kan vara inne i sin egen värld ibland.]
+[Himmel][Han ser en ung driven man i Varkaour, vilket inspirerar honom.][Han hoppas att Varkaour tycker om visdomsorden Himmel ger ut.]
+[end_table]
+
+
 
 [h2]
 Himmels vecka
-@Himmel spenderar sin vecka med att jobba på en låt som han de sista dagarna lyckas bli klar med.
+@Himmel spenderar sin vecka med att jobba på en låt som han de sista dagarna lyckas bli klar med. Han upptäcker även hur hans svärbrors gård har blivit angripen av mjölbaggar.
 
 [h3]
 Sångskapande
@@ -20,10 +37,47 @@ Senare i veckan besöker han den nedbrända delen av @Kvillbys skog. Han vandrar
 
 Himmel döper låten till @Årets Sista Blomster. Det är ett stort ögonblick för de är en av de första egna låtarna han har gjort sen hans frus död.
 
+Efter att han har spelat igenom hela låten så ser han hur det kravlar upp ett litet smått @blomväsen bredvid. Ur hålet som skapades efter den växer det upp en ny liten grodd av en blomma.
+
+
+[h3]
+Angripen gård
+Vid Stentorget tar @Dorobo upp att @Himmel hade sagt att han var välkommen att äta i stället för att stjäla. @Himmel förtydligar att han menade att han var välkommen att arbeta på gården. Men nu stor @Dorobo där tillsammans med 10 andra hungriga barn, och @Himmel bjuder alla, även @Tälleseg och @Varkaour hem på middag.
+
+När de kommer dit så tar @Himmels svärbror, Trisse, tag i hans axel och vill att han ska följa med honom. Han tar @Himmel till deras silohus, där förra årets säd förvarades. Den är nu täckt av hundratals mjölbaggar, som är täckta med den giftiga nattbabupollen@nattbambu.
+
+Trisse är halvt panikslagen men @Himmel lugnar ner honom med några självsäkra starka ord. Vilket lugnar ner honom. 
+
+De äter middag, berättar nyheterna för resten av familjen, och sprider sedan budskapet till närliggande gårdar. 1 av 5 gårdar verkar vara angripna.
+
+
+
+
+
 
 [h2]
 Tällesegs vecka
-@Tälleseg spenderar sin vecka med att forska på @syrslingen och @nattbambu. Hon gör ett antal större framsteg.
+@Tälleseg spenderar sin vecka med att forska på syrslingen@syrsling och @nattbambu. Hon gör ett antal större framsteg.
+
+[h3]
+Gryllus sapiens
+@Tälleseg spenderar en stor del av veckan med att undersöka syrslingen@syrsling som var infångad. Hon jämför varelsen med anteckningar om riktiga syrsor, och upptäcker skillnader och likheter. Med hjälp av denna kunskap så läker han även syrslingens@syrsling skador, och ger arten det vetenskapliga namnet "Gryllus Sapiens".
+
+[h3]
+Religiös koppling och språklärning
+Under tiden hon studerar syrslingen@syrsling så upptäcker hon hur den verkar be mot amuletten som kvicklingen@kvickling tappade när han dog i grottan. @Tälleseg ger över den till honom och han verkar bli tacksam. Efter det växer sakta en förståelse fram mellan dem genom religionen. @Tälleseg lär sig ungefär 10% av språket, och får lära sig simpel information om deras kultur. (27 i religion check!).
+
+
+[h3]
+Nattbambun
+@Tälleseg gör även framsteg om information om nattbambun. Hon lär sig mer om hur giftet fungerar och varför det snabbt dödar små varelser.
+
+
+
+
+
+
+
 
 [h2]
 Varkaours vecka
@@ -56,11 +110,21 @@ Kommer du ihåg vart du alltid brukade leta efter ett blomägg först?
 [h3]
 En svår nöt att knäcka
 
+Metallägget har två unika magiska symboler inristade på motsatta sida, som inte @Varkaour känner igen. Han spenderar de två första dagarna med att försöka identifiera dem, men de är svårförstådda.
+
+@Varkaour är på väg att ge upp tills han börjar prata med @Himmel. @Varkaour säger att hans farfar@rumlar inte är en normal person, han spenderade till exempel flera veckor utan vatten, och flera månader för att perfekta ett papper som var en present åt en vän.
+
+Men @Himmel övertalar honom att försöka fortsätta sina studier, och ger honom en "bardic inspiration".
+
 [quote]
 Övning ger färdighet. Kanske är lärdomen inte informationen inuti, utan hur du får upp den.
 
 -Himmel
 [end_quote]
+
+Han kommer långt med undersökningen av ägget (29 arcana!). Och han inser att de två magiska symbolerna påminner om andra i hans anteckningar som reagerar på specifika kategorier av magi, men ingen kategori han har studerat innan. De två symbolerna som sitter på varsin sida verkar vara ihopkopplade och även kräva en aktivering samtidigt från varsin magisk källa.
+
+@Dorobo frågar @Varkaour om ägget, och blir tillsagd att det inte är något speciellt. Men @Dorobo är övertygad om att de kan sälja ägget, och sen sno tillbaka det om @Varkaour vill ha kvar den, vilket han går med på. @Dorobo ger sig ut för att försöka hitta en köpare.
 
 
 [h2]
@@ -70,4 +134,23 @@ Regnet faller ner över gruppen när de rör sig mot Kvillstenen, stenen där La
 
 Framför dem ligger fyra små jordhögar. @Tälleseg sätter sig ner på knäna och ber till @La'mi. De ser sedan hur ett litet @blomväsen börjar klättra ner för den stora stenen. Den stannar upp framför jordhögarna och börjar prata på sitt ramsliknande sett "La'mi, La'mi, La'mi, La'mi...". Den upprepar tidigare hörda ord om att vintern är på väg och La'mi behöver deras hjälp.
 
-Fyra små @blomväsen kravlar upp ur jordhögarna och sträcker fram sina armar. I varje famn dyker en illusion av myntorkidén@myntorkidé som varje person fick för en vecka sedan. Varkaours@Varkaour blomma var en salivtäckt hög av blad... Himmels@Himmel blomma var en vissen stjälk. Men @Himmel börjar spela på  
+Fyra små @blomväsen kravlar upp ur jordhögarna och sträcker fram sina armar. I varje famn dyker en illusion av myntorkidén@myntorkidé som varje person fick för en vecka sedan. Varkaours@Varkaour blomma var en salivtäckt hög av blad... 
+
+Himmels@Himmel blomma var en vissen stjälk. Men @Himmel börjar spela på sin nya låt @årets sista blomster, och den lilla blomväsendet@blomväsen från tidigare gräver sig upp ur jorden och kramar om den som håller i stjälken.
+
+@Tällesegs och @Merízolás blommor dyker upp, fina och silverskimrande. Deras @blomväsen transformeras till en växt som växer upp ur jorden. @Himmels blomväsen gör likadant, men blir en mindre växt. Växterna och dess bark formar sig till skriftrullehållare och rullar ner från högarna mot varje person.
+
+[h3]
+Gåvor
+
+@Tälleseg får en rulle med kunskapen om helig magi: @Hivebind.
+
+@Merízolás får en rulle med kunskapen om helig magi: @Thorned Smite
+
+@Himmel får en liten rulle med bin i olika vinklar avbildade.
+
+De får även alla en större barkbit som verkar ha en simpel karta inristad i sig. Den visar Kvillbys@Kvillby bäckar, och nedströms och uppströms, men har även 3 runda cirklar inristade på olika ställen. En av cirklarna verkar vara nära stenbikupan som @Himmel besökte i veckan.
+
+De får även 3 stycken klibbiga vaxbollar, där varje har en stor insekt på insidan, sovande i en honungs-substans. 
+
+De funderar på om de ska börja gå till stenkupan, eller om det är för långt. Samtidigt hör @Varkaour hur @Dorobo skriker om att han har hittat någon som vill köpa hans metallägg.

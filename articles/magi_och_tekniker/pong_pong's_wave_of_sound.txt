@@ -1,0 +1,23 @@
+[h1]
+Pong Pong's Wave of Sound
+
+Magiformel skapad av @Pong pong år 910 4.TP under sina äventyr i @Tanshihjältarna.
+ 
+Skapar en kraftful chockvåg av ljud som skadar och puttar allt bortåt från en.
+
+
+[spell]
+Pong Pong's Wave of Sound
+Level: 2
+School: Evocation
+Casting Time: 1 action
+Range: 30 feet
+Components: V, S
+Duration: Instantaneous
+
+A powerful blast of sound emits from you. Each creature in a 20-foot Cone makes a Constitution saving throw, taking 4d6 Thunder damage on a failed save or half as much on a successful one.
+
+Loose objects that aren’t being worn or carried, and creaures that fail the saving throw, are all pushed 10 feet away.
+
+**Using a higher level spell slot.** The damage increases by 1d6 for each spell slot level above 1.
+[end_spell]

@@ -12,3 +12,9 @@ Varje vacker blomma och varje grönskande trädgård i @Kvillby sägs ha ett blo
 [Merizolas][Han flög en gång längs med skogsgränsen och såg en stor grupp av blåklockor som stod upp, med ett blomväsen i mitten som pekade bortåt. Han följde vägen och hittade en nyligen uppbränd brasa.]
 [Tälleseg][Hon såg ett blomväsen vid en ledsen sockerlilja i staden.]	
 [end_table]
+
+[h2]
+Utseende
+Blomväsen är ofta runt en decimeter långa, med armar och ben. I stället för ett huvud så har dem en blomma.
+
+

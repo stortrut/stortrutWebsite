@@ -1,0 +1,41 @@
+﻿[h1]
+Regler
+
+
+[h3]
+"Resting" i Bäckdal
+I @Kvillby, hemma, så fungerar "long rests" och "short rests" som vanligt.
+
+Om man är på ett värdshus eller annat ställe med bekväma sängar, då tar en "long rest" 24 timmar. Alltså 2 nätter.
+
+Om man är ute i vildmarken så kan man inte göra en "long rest", utan endast "short rests". 
+
+
+
+
+[h2]
+Viktiga regler som ändrats i 2024
+
+[h3]
+Flanking
+Existerar inte längre alls.
+
+[h3]
+Heroic Inspiration
+Used to reroll any die immediately after rolling it. No longer just d20s, and you no longer need to use it before rolling.
+
+[h3]
+Surprise
+Man har disadvantage på sin initiative check.
+
+
+[h3]
+Counter Spell
+Fungerar helt annorlunda. Man förlorar bland annat inte sin "spell slot".
+
+
+
+[h2]
+Homebrew Regler
+
+
